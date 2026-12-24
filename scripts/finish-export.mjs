@@ -16,7 +16,8 @@ for (const file of files) {
     widths.map((width) =>
       sharp(path.join(SOURCE, file))
         .resize({ width, withoutEnlargement: true })
-        .avif({ quality: 55 })
+        // Effort 4, the default, is five times slower for files 5% smaller.
+        .avif({ quality: 55, effort: 3 })
         .toFile(path.join(OUTPUT, `${path.parse(file).name}-${width}.avif`)),
     ),
   );
