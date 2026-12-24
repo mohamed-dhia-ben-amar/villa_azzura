@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "Villa Azzura | Mediterranean café lounge and restaurant",
+    "description": "Villa Azzura, café lounge and restaurant at 18 Av. Salah Ben Youssef, Tunisia. Open every day, 07:30 to 00:00."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Villa Azzura, back to top",
+    "skip": "Skip to content",
+    "house": "The house",
+    "location": "Find us",
+    "gallery": "The food",
+    "contact": "Contact",
+    "reviews": "Your review",
+    "call": "Call us",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "toTop": "Back to top"
+  },
+  "hero": {
+    "title": "The Mediterranean, from morning to midnight",
+    "text": "Villa Azzura, café lounge and restaurant. A table that’s open every day, from breakfast to the last plates of the evening.",
+    "visit": "Visit the villa",
+    "food": "See the food",
+    "imageAlt": "Seafood spaghetti on a dark table beside a blue napkin with the Villa Azzura logo"
+  },
+  "intro": {
+    "title": "Come by for coffee, stay for dinner",
+    "text": "In the morning, a cappuccino and a savoury crêpe. Later on, seafood pasta, a burger or sushi. And always a good reason to look at the desserts.",
+    "breakfastAlt": "Breakfast on a black marble table with an omelette, a sandwich and a cappuccino",
+    "dessertAlt": "Chocolate crêpe on a blue plate on a white marble table"
+  },
+  "location": {
+    "title": "Come on in",
+    "address": "Address",
+    "country": "Tunisia",
+    "hours": "Opening hours",
+    "everyDay": "Every day",
+    "directions": "Get directions",
+    "mapTitle": "Google map showing the location of Villa Azzura"
+  },
+  "gallery": {
+    "title": "Fresh from the kitchen",
+    "filter": "Choose a category",
+    "selection": "Our selection",
+    "main-dishes": "Mains",
+    "desserts": "Desserts",
+    "breakfast": "Breakfast",
+    "drinks": "Drinks",
+    "carousel": "Photos of our food and drinks",
+    "previous": "Previous photos",
+    "next": "Next photos",
+    "position": "Photo {current} of {total}"
+  },
+  "contact": {
+    "title": "See you soon?",
+    "text": "A question, a craving, a change of plan: the easiest thing is to call us.",
+    "call": "Call us",
+    "directions": "Get directions",
+    "follow": "Follow us on Instagram",
+    "imageAlt": "Mojito Blue with mint and lemon, served at the counter"
+  },
+  "reviews": {
+    "title": "So, how was it?",
+    "text": "Your review helps us look after you better, and guides people who haven’t met us yet.",
+    "cta": "Write a Google review"
+  },
+  "footer": {
+    "description": "Café lounge and restaurant, open from morning to midnight.",
+    "nav": "Footer navigation",
+    "maps": "Google Maps",
+    "instagram": "Instagram",
+    "rights": "All rights reserved."
+  },
+  "newTab": "(opens in a new tab)",
+  "notFound": {
+    "title": "This page doesn’t exist",
+    "text": "The link may be old or mistyped.",
+    "back": "Back to the homepage"
+  }
+}

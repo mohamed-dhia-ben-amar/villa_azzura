@@ -1,0 +1,54 @@
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { ButtonLink } from "../ui/Button";
+import { Container } from "../ui/Container";
+
+/** Swap this path to change the hero photo. A square or portrait image works best. */
+const HERO_IMAGE = "/images/gallery/web/spaghetti_fruits_mer.webp";
+
+export function Hero() {
+  const t = useTranslations("hero");
+  return (
+    <section id="top" className="on-navy relative bg-navy text-white">
+      <Container className="grid gap-x-10 pt-24 pb-14 md:grid-cols-12 md:grid-rows-[1fr_auto] md:pt-32 md:pb-0 lg:min-h-[min(100svh-4rem,58rem)]">
+        <h1 className="max-w-[7.7em] hero-title text-hero md:col-span-6 md:self-end">{t("title")}</h1>
+
+        {/* The arch from the logo, standing on the page below. */}
+        <div className="relative mt-9 md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1 md:mt-0 md:-mb-16 md:self-end">
+          <div
+            aria-hidden="true"
+            className="hero-outline arch absolute -inset-x-2.5 -top-2.5 bottom-0 border border-b-0 border-gold lg:-inset-x-4 lg:-top-4 md:bottom-16"
+          />
+          {/* Clips the arch while it rises, so it appears to come out of the page. */}
+          <div className="overflow-clip">
+            <div className="hero-frame arch relative aspect-[1/0.98] overflow-hidden bg-navy md:aspect-auto md:h-[32rem] lg:h-[min(46rem,calc(100svh-9rem))]">
+              <Image
+                src={HERO_IMAGE}
+                alt={t("imageAlt")}
+                fill
+                preload
+                sizes="(min-width: 1360px) 616px, (min-width: 768px) 75vw, 92vw"
+                className="object-cover object-[42%_50%]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 md:col-span-6 md:mt-9 md:pb-16 lg:col-span-5">
+          <p className="max-w-[27rem] text-mist">{t("text")}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <ButtonLink href="#location" tone="light">
+              {t("visit")}
+            </ButtonLink>
+            <a
+              href="#gallery"
+              className="py-2 underline decoration-gold decoration-1 underline-offset-8 transition-[text-decoration-thickness] hover:decoration-2"
+            >
+              {t("food")}
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

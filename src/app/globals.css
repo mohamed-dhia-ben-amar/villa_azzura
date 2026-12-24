@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-navy: #0a2f52;
+  --color-sky: #5b8db8;
+  --color-mist: #cfe0ee;
+  --color-gold: #d9a566;
+  --color-white: #f8f7f3;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+
+  --text-hero: clamp(2.6rem, 5.5vw, 5rem);
+  --text-section: clamp(2.4rem, 4.6vw, 4.5rem);
+  --text-statement: clamp(1.7rem, 2.6vw, 2.5rem);
+
+  --spacing-gutter: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --spacing-section: clamp(5rem, 10vw, 9rem);
+  /* Distance from the viewport edge to the content edge of a centred container. */
+  --spacing-edge: max(var(--spacing-gutter), calc((100vw - 85rem) / 2 + var(--spacing-gutter)));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    background: var(--color-white);
+    color: var(--color-navy);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-variant-numeric: lining-nums;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgb(91 141 184 / 0.25);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Arabic: joined script, so no tracking, and more room for marks and descenders. */
+  html[lang="ar"] {
+    --font-display: var(--font-noto-arabic), var(--font-cormorant), serif;
+    --font-body: var(--font-noto-arabic), var(--font-dm-sans), sans-serif;
+    --text-hero: clamp(2.3rem, 4.5vw, 4.4rem);
+    --text-section: clamp(2rem, 3.7vw, 3.6rem);
+    --text-statement: clamp(1.4rem, 2.1vw, 2rem);
+  }
+  html[lang="ar"] body {
+    line-height: 1.85;
+  }
+  html[lang="ar"] :is(h1, h2) {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 4px;
+  }
+  .on-navy :focus-visible,
+  .on-navy:focus-visible {
+    outline-color: var(--color-gold);
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+}
+
+@utility arch {
+  /* Percentages would give an ellipse; a huge radius is clamped to a true semicircle. */
+  border-start-start-radius: 100vmax;
+  border-start-end-radius: 100vmax;
+}
+
+/* Numbers, addresses and handles keep the Latin display face, in Arabic too. */
+@utility numerals {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Motion ------------------------------------------------------------------
+   Every effect plays once on its own clock and moves only `transform` and `opacity`,
+   which the GPU handles without repainting. Avoid animating clip-path, masks or sizes.
+   Below the fold, Reveals.tsx switches data-reveal from "wait" to "play". */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Opening: the arch rises from the page below, then the line and headline settle. */
+  .hero-frame {
+    animation: rise-full 1.2s var(--ease-fluid) both;
+  }
+  .hero-outline {
+    animation: rise 1.1s 0.35s var(--ease-fluid) both;
+  }
+  .hero-title {
+    animation: rise 1s 0.1s var(--ease-fluid) both;
+  }
+
+  /* Photos: a panel in the section colour slides off while the photo eases back. */
+  .reveal-photo::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: var(--cover, var(--color-white));
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  [dir="rtl"] .reveal-photo::after {
+    transform-origin: left;
+  }
+  .reveal-photo.from-below::after {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .reveal-photo[data-reveal="wait"]::after {
+    transform: none;
+  }
+  .reveal-photo[data-reveal="wait"] img {
+    transform: scale(1.1);
+  }
+  .reveal-photo[data-reveal="play"]::after {
+    transition: transform 1.1s var(--ease-fluid);
+  }
+  .reveal-photo[data-reveal="play"] img {
+    transition: transform 1.5s var(--ease-fluid);
+  }
+
+  /* Review doorway: only the thin outline rises, from behind the arch. Moving the whole block
+     adds its speed to the scroll and feels like a stutter.
+     Opening hours slide in. The observed parent stays still. */
+  [data-reveal="wait"] .doorway-line {
+    transform: translateY(3rem);
+  }
+  [data-reveal="play"] .doorway-line {
+    transition: transform 1.2s var(--ease-fluid);
+  }
+  [data-reveal="wait"] > .reveal-hours {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+  [dir="rtl"] [data-reveal="wait"] > .reveal-hours {
+    transform: translateX(2.5rem);
+  }
+  [data-reveal="play"] > .reveal-hours {
+    transition:
+      transform 1s var(--ease-fluid),
+      opacity 0.6s ease-out;
+  }
+
+  [data-reveal="wait"] :is(img, .doorway-line, .reveal-hours),
+  .reveal-photo[data-reveal="wait"]::after {
+    will-change: transform;
+  }
+
+  @media (hover: hover) {
+    .gallery-photo img {
+      transition: transform 0.8s var(--ease-fluid);
+    }
+    .gallery-photo:hover img {
+      transform: scale(1.04);
+    }
+  }
+}
+@keyframes rise-full {
+  from {
+    transform: translateY(65%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+.gallery-track {
+  animation: appear 0.45s ease both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.menu {
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+.menu[open] {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
