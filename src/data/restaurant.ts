@@ -31,9 +31,5 @@ export const hoursDisplay = `${restaurant.openingHours.opens}–${restaurant.ope
 export const mapEmbedUrl = (locale: string) =>
   `https://www.google.com/maps?q=${restaurant.coordinates.latitude},${restaurant.coordinates.longitude}&z=16&hl=${locale}&output=embed`;
 
-/** Public URL, known once deployed. Set NEXT_PUBLIC_SITE_URL to the final domain. */
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : undefined);
+/** Public URL without a trailing slash, set when building. See README. */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || undefined;

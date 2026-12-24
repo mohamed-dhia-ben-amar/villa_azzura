@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { useLocale, useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
-export default function NotFound() {
+export const metadata: Metadata = { robots: { index: false }, alternates: null };
+
+/** Exported as /fr/404.html and so on. Cloudflare serves the nearest one for unknown addresses. */
+export default function NotFoundPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale as "fr" | "en" | "ar");
   const t = useTranslations("notFound");
   const locale = useLocale();
   return (
