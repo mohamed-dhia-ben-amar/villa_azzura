@@ -4,6 +4,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "../ui/Logo";
 import { Ltr } from "../ui/Ltr";
+import { LanguageMenu } from "./LanguageMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface Props {
@@ -45,6 +46,7 @@ export function HeaderBar({ locale, links, phone, phoneDisplay, labels }: Props)
     };
   }, []);
 
+  // Bar sizes are in px so that very large text settings do not push the controls off a phone.
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
@@ -52,12 +54,12 @@ export function HeaderBar({ locale, links, phone, phoneDisplay, labels }: Props)
       }`}
     >
       <div
-        className={`mx-auto flex max-w-[85rem] items-center justify-between gap-3 px-gutter whitespace-nowrap transition-[height] sm:gap-6 duration-300 ${
-          scrolled ? "h-18" : "h-18 lg:h-26"
+        className={`mx-auto flex max-w-[85rem] items-center justify-between gap-2 px-gutter whitespace-nowrap transition-[height] sm:gap-6 duration-300 ${
+          scrolled ? "h-[72px]" : "h-[72px] lg:h-26"
         }`}
       >
-        <a href={`${home}#top`} aria-label={labels.home}>
-          <Logo className={`w-auto transition-[height] duration-300 ${scrolled ? "h-13" : "h-14 lg:h-19"}`} />
+        <a href={`${home}#top`} aria-label={labels.home} className="shrink-0">
+          <Logo className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[52px]" : "h-[56px] lg:h-19"}`} />
         </a>
 
         <nav aria-label={labels.nav} className="hidden lg:block">
@@ -76,27 +78,32 @@ export function HeaderBar({ locale, links, phone, phoneDisplay, labels }: Props)
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-4 lg:gap-2 xl:gap-4">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-4 lg:gap-2 xl:gap-4">
           <div className="hidden sm:block">
             <LanguageSwitcher locale={locale} label={labels.language} />
           </div>
+          <div className="me-1 shrink-0 sm:hidden">
+            <LanguageMenu locale={locale} label={labels.language} />
+          </div>
+          {/* When space runs out, with very large text for example, the label wraps out of view and
+              the phone icon stays. */}
           <a
             href={`tel:${phone}`}
-            className={`inline-flex min-h-11 items-center gap-2.5 px-3.5 font-medium sm:px-4 transition-[background-color,color,box-shadow] duration-200 xl:px-5 ${
+            className={`flex h-[44px] min-w-[45px] flex-wrap justify-center gap-x-2.5 overflow-hidden px-[14px] font-medium leading-[44px] sm:px-4 transition-[background-color,color,box-shadow] duration-200 xl:px-5 ${
               scrolled
                 ? "bg-navy text-white hover:shadow-[inset_0_-4px_0_var(--color-gold)]"
                 : "bg-white text-navy hover:bg-gold"
             }`}
           >
-            <Phone aria-hidden="true" size={17} strokeWidth={1.75} />
-            {labels.call}
+            <Phone aria-hidden="true" size={17} strokeWidth={1.75} className="h-[44px] shrink-0" />
+            <span>{labels.call}</span>
           </a>
           <button
             type="button"
             aria-label={labels.open}
             aria-haspopup="dialog"
             onClick={() => menu.current?.showModal()}
-            className="-me-2 grid size-11 place-items-center transition-opacity duration-200 hover:opacity-70 lg:hidden"
+            className="-me-2 grid size-[44px] shrink-0 place-items-center transition-opacity duration-200 hover:opacity-70 lg:hidden"
           >
             <Menu aria-hidden="true" strokeWidth={1.5} size={28} />
           </button>

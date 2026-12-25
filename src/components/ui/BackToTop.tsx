@@ -3,16 +3,27 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Appears once the hero has left the screen. The footer leaves room for it at the page end. */
+/**
+ * Shown while scrolling up, so it never sits on what someone is reading on the way down, and at the
+ * page end, where the footer leaves room for it. Hidden while the hero is on screen.
+ */
 export function BackToTop({ label }: { label: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("top");
-    if (!hero) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting));
-    observer.observe(hero);
-    return () => observer.disconnect();
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      const pastHero = y > window.innerHeight;
+      // Small movements, such as a finger resting on the screen, do not count as a direction.
+      if (!atEnd && pastHero && Math.abs(y - last) < 12) return;
+      setVisible(atEnd || (pastHero && y < last));
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (

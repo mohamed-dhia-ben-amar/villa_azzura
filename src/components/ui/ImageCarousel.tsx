@@ -165,7 +165,7 @@ export function ImageCarousel({ slides, filters, labels }: Props) {
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => choose(f.id)}
-              className="min-h-11 border-b-2 border-transparent text-navy/75 transition-colors duration-200 hover:text-navy aria-pressed:border-sky aria-pressed:text-navy"
+              className="min-h-11 min-w-11 border-b-2 border-transparent text-navy/75 transition-colors duration-200 hover:text-navy aria-pressed:border-sky aria-pressed:text-navy"
             >
               {f.label}
             </button>

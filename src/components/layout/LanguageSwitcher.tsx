@@ -2,7 +2,7 @@
 
 import type { MouseEvent } from "react";
 
-const languages = [
+export const languages = [
   { code: "fr", short: "FR", name: "Français" },
   { code: "en", short: "EN", name: "English" },
   { code: "ar", short: "عربي", name: "العربية" },
@@ -31,7 +31,7 @@ function keepSection(event: MouseEvent<HTMLAnchorElement>) {
 /** Full page links, so `lang`, `dir` and fonts all reload together. */
 export function LanguageSwitcher({ locale, label, full }: Props) {
   return (
-    <ul aria-label={label} className={`flex items-center ${full ? "gap-6" : "gap-1"}`}>
+    <ul aria-label={label} className={`flex items-center ${full ? "flex-wrap gap-x-6" : "gap-1"}`}>
       {languages.map((l) => (
         <li key={l.code}>
           <a
@@ -41,7 +41,7 @@ export function LanguageSwitcher({ locale, label, full }: Props) {
             translate="no"
             onClick={keepSection}
             aria-current={l.code === locale ? "true" : undefined}
-            className="grid min-h-11 min-w-10 place-items-center text-[0.95rem] underline-offset-8 decoration-2 hover:underline aria-[current]:underline aria-[current]:decoration-gold"
+            className="grid min-h-11 min-w-11 place-items-center text-[0.95rem] underline-offset-8 decoration-2 hover:underline aria-[current]:underline aria-[current]:decoration-gold"
           >
             {full ? (
               l.name

@@ -7,7 +7,7 @@ import { Logo } from "../ui/Logo";
 import { sectionIds } from "./Header";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-const link = "inline-block py-1.5 decoration-gold underline-offset-6 hover:underline";
+const link = "inline-block min-w-11 py-2 decoration-gold underline-offset-6 hover:underline";
 
 export function Footer() {
   const t = useTranslations();
@@ -17,7 +17,7 @@ export function Footer() {
       <Container className="pt-16 pb-24 lg:pt-24">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-20">
           <div>
-            <Logo variant="full" className="h-36 w-auto lg:h-44" />
+            <Logo variant="full" className="w-[11.6rem] max-w-full lg:w-[14.15rem]" />
             <p className="mt-7 max-w-xs text-mist">{t("footer.description")}</p>
           </div>
           <nav aria-label={t("footer.nav")}>

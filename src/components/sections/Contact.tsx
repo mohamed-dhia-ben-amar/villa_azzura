@@ -11,7 +11,7 @@ export function Contact() {
   const l = useTranslations("location");
   const locale = useLocale();
   return (
-    <section id="contact" className="on-navy grid bg-navy text-white md:grid-cols-[5fr_7fr]">
+    <section id="contact" className="on-navy grid grid-cols-1 bg-navy text-white md:grid-cols-[5fr_7fr]">
       <div
         data-reveal=""
         className="reveal-photo overflow-clip [--cover:var(--color-navy)] relative min-h-[26rem] lg:min-h-[48rem]"
@@ -29,7 +29,7 @@ export function Contact() {
         <p className="mt-6 max-w-[27rem] text-mist">{t("text")}</p>
         <p data-reveal="" className="mt-10">
           <span className="text-gold">{l("everyDay")}</span>
-          <Ltr className="reveal-hours numerals block text-[clamp(3.4rem,7.4vw,7rem)] leading-none tracking-tight rtl:text-end">
+          <Ltr className="reveal-hours numerals block text-[min(clamp(3.4rem,7.4vw,7rem),17vw)] leading-none tracking-tight rtl:text-end">
             {hoursDisplay}
           </Ltr>
         </p>

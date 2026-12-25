@@ -6,7 +6,9 @@
 
 - The **hero** is an arched window onto a dish, standing on the pale page below.
 - The **review section** is a navy arch cut into a pale wall. It opens directly into the navy footer.
-- The arch appears in those two places only. Everything else is square-cornered, so the arch stays recognisable.
+- Both are framed by **echoes**: larger arches behind the arch, in steps between two brand colours, like doorways seen one through the other (`ArchEchoes`).
+- The **arcade** in the introduction tells the headline, "from morning to midnight": four arches on a wall that darkens from white through mist and sky to navy, growing taller as the day goes on. Each opens its gallery category.
+- The arch is always a doorway or a window. Buttons, gallery photos and panels stay square-cornered, so it keeps its meaning.
 
 The kitchen's cobalt plates already match the palette, so the photographs supply the colour and the interface stays quiet.
 
@@ -17,7 +19,7 @@ Defined once in `src/app/globals.css` (`@theme`). No other brand colours.
 | Token | Hex | Use |
 |---|---|---|
 | `navy` | `#0A2F52` | Text, hero, contact, footer, primary buttons |
-| `sky` | `#5B8DB8` | Underlines, active marks, focus ring on light surfaces |
+| `sky` | `#5B8DB8` | Underlines, active marks, focus ring on light surfaces, arcade wall and review echo. Only large navy text may sit on it |
 | `mist` | `#CFE0EE` | Location and review surfaces, secondary text on navy |
 | `gold` | `#D9A566` | Hairlines, hover details, focus ring on navy |
 | `white` | `#F8F7F3` | Page surface, text on navy |
@@ -52,8 +54,8 @@ Sentence case everywhere. No uppercase micro-labels above headings.
 
 - **Buttons**: rectangular, 52px high, solid. On navy: white fill, gold on hover. On light: navy fill, with a gold base line on hover.
 - **Text links**: navy or white with a visible underline.
-- **Header**: transparent over the hero, white with a hairline once scrolled. Below 1024px, a full-screen navy dialog.
-- **Back to top**: a square white button at the bottom end corner, shown once the hero is off screen. The footer has extra bottom padding so the button never covers its links.
+- **Header**: transparent over the hero, white with a hairline once scrolled. Below 1024px, a full-screen navy dialog. On phones, the languages open from a globe button. With very large text, the call button keeps its icon and drops its label.
+- **Back to top**: a square white button at the bottom end corner, shown while scrolling up and at the page end, so it does not cover what is being read. The footer has extra bottom padding so the button never covers its links.
 - **Gallery**: native horizontal scroll-snap track, so swipe, trackpad and keyboard work without a library. Mouse dragging is added on top. Three frame shapes (`wide`, `tall`, `small`) are set per image in `src/data/gallery.ts`.
 
 ## Images
@@ -67,7 +69,9 @@ Originals in `public/images/gallery/food/` are social posts with logos, titles a
 The arch is the subject of the motion, as it is of the layout.
 
 - **Opening**, once, about 1.2s: the arch rises out of the page below, the gold line and the headline settle.
-- **Photos** (breakfast, crêpe, mojito) are uncovered when they come into view. The text beside them never moves.
+- **Hero echoes** open outwards behind the arch, once.
+- **Arcade** arches rise out of the ground one after the other, morning first.
+- **Contact photo** is uncovered when it comes into view. The text beside it never moves.
 - **Review doorway** stands still while its thin outline rises into place, as in the opening. **Opening hours** slide in from the reading side.
 - **Gallery** photos lean in slightly under the cursor, and fade when the category changes.
 - Effects play once on their own timing, never tied to scroll position.
@@ -77,7 +81,7 @@ The arch is the subject of the motion, as it is of the layout.
 
 ## Responsive
 
-- **Phone**: the hero runs headline, arch, copy, actions. The gallery shows one photo with the next one peeking in. The map sits full-width under the address.
+- **Phone**: the hero runs headline, arch, copy, actions. The arch height follows the screen so the actions stay on the first screen. The gallery shows one photo with the next one peeking in. The map sits full-width under the address.
 - **Tablet**: two-column compositions begin at 768px.
 - **Desktop**: the full asymmetric grid begins at 1024px.
 

@@ -51,6 +51,7 @@
     line-height: 1;
     letter-spacing: -0.02em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   p {
     text-wrap: pretty;
@@ -93,6 +94,15 @@
   }
 }
 
+/* See ArchEchoes. The step is the width of each ring. */
+:root {
+  --echo-step: clamp(2.5rem, 6vw, 6.5rem);
+}
+.arch-echo {
+  inset-inline: calc(var(--reach) * -1);
+  top: calc(var(--reach) * -1);
+}
+
 @utility arch {
   /* Percentages would give an ellipse; a huge radius is clamped to a true semicircle. */
   border-start-start-radius: 100vmax;
@@ -128,6 +138,28 @@
     animation: rise 1s 0.1s var(--ease-fluid) both;
   }
 
+  #top .arch-echo {
+    transform-origin: bottom;
+    animation: echo 1.3s calc(var(--order) * 0.12s) var(--ease-fluid) both;
+  }
+
+  /* Arcade: the arches rise out of the ground, morning first. */
+  [data-reveal="wait"] .arcade-arch {
+    transform: translateY(45%);
+  }
+  [data-reveal="play"] .arcade-arch {
+    transition: transform 1.2s var(--ease-fluid);
+  }
+  .arcade > :nth-child(2) .arcade-arch {
+    transition-delay: 0.1s;
+  }
+  .arcade > :nth-child(3) .arcade-arch {
+    transition-delay: 0.2s;
+  }
+  .arcade > :nth-child(4) .arcade-arch {
+    transition-delay: 0.3s;
+  }
+
   /* Photos: a panel in the section colour slides off while the photo eases back. */
   .reveal-photo::after {
     content: "";
@@ -139,10 +171,6 @@
   }
   [dir="rtl"] .reveal-photo::after {
     transform-origin: left;
-  }
-  .reveal-photo.from-below::after {
-    transform: scaleY(0);
-    transform-origin: top;
   }
   .reveal-photo[data-reveal="wait"]::after {
     transform: none;
@@ -179,18 +207,25 @@
       opacity 0.6s ease-out;
   }
 
-  [data-reveal="wait"] :is(img, .doorway-line, .reveal-hours),
+  [data-reveal="wait"] :is(img, .doorway-line, .reveal-hours, .arcade-arch),
   .reveal-photo[data-reveal="wait"]::after {
     will-change: transform;
   }
 
   @media (hover: hover) {
-    .gallery-photo img {
+    :is(.gallery-photo, .arcade-arch) img {
       transition: transform 0.8s var(--ease-fluid);
     }
-    .gallery-photo:hover img {
+    .gallery-photo:hover img,
+    .arcade a:hover img {
       transform: scale(1.04);
     }
+  }
+}
+@keyframes echo {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
   }
 }
 @keyframes rise-full {
